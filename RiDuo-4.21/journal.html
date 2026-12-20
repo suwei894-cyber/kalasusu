@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="日多，属于一家人的时间轴。">
+<meta name="robots" content="noindex,nofollow">
+<title>日多 · 家族印记馆</title>
+<meta name="theme-color" content="#21643C">
+<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="edition.css?v=50"><link rel="stylesheet" href="heritage.css?v=50"><link rel="stylesheet" href="riduo-video.css?v=50"><link rel="stylesheet" href="finish.css?v=54"><link rel="icon" href="riduo-mark.svg?v=52" type="image/svg+xml">
+<script defer src="riduo-birthdays.js?v=418"></script><script defer src="core.js?v=57"></script><script defer src="riduo-backup.js?v=56"></script><script defer src="riduo-video.js?v=50"></script><script defer src="riduo-references.js?v=53"></script><script defer src="riduo-yearbook.js?v=55"></script><script defer src="riduo-identity.js?v=52"></script><script defer src="riduo-moments.js?v=420"></script><script defer src="app.js?v=419"></script>
+<link rel="stylesheet" href="riduo-yearbook.css?v=50"><link rel="stylesheet" href="riduo-identity.css?v=50">
+<link rel="stylesheet" href="riduo-moments.css?v=56">
+
+<link rel="stylesheet" href="layout.css?v=5">
+</head>
+<body>
+  <header class="bar"><div class="width bar-in"><a class="brand" href="./index.html" aria-label="日多产品首页"><img class="brand-mark" src="riduo-mark.svg?v=52" alt=""><small>家族印记馆</small></a><div class="actions"><label for="actor" class="role-label">体验身份</label><select id="actor" aria-label="体验身份"><option value="owner">主号 · 妈妈</option><option value="member">副号 · 哥哥</option><option value="signed-out">体验成员登录</option></select><button id="familyBtn" class="quiet" type="button">家族管理</button></div></div></header>
+  <main class="width">
+    <div class="preview"><span>设计预览</span><span>示例家庭 · 记录仅保存在此浏览器</span><button id="largeText" type="button" aria-pressed="false" class="quiet">大字模式</button></div>
+    <section id="hero" class="hero" hidden aria-labelledby="headline"><div class="hero-copy"><p id="familyName" class="eyebrow">我们的小家族</p><h1 id="headline">家族印记馆</h1><p id="heroLead" class="hero-lead">记忆会褪色，但记录的每一笔，都是未来的宝藏。</p><div class="hero-actions"><button id="heroNew" class="primary" hidden>记一笔</button></div></div><div id="heroImage" class="hero-image" role="img" aria-label="全家福"></div><button id="editCover" type="button" class="hero-edit" hidden>编辑封面</button></section>
+    <div id="notice" class="status toast" role="status" hidden></div>
+    <section id="access" class="panel" hidden></section>
+    <section id="feed" hidden>
+      <div class="workspace"><div class="stream"><div class="stream-control"><div class="stream-title"><h2>家族记录</h2><div class="stream-tools"><span id="count" class="muted" aria-live="polite">共 0 条</span><a id="overviewJump" class="textbtn" href="#household" aria-label="跳到家族概览、年册与记录备份">成员与备份</a></div></div><div class="toolbar"><nav id="tabs" aria-label="记录类型"></nav><div class="moment-actions"><button type="button" id="writeCapsule" class="quiet" hidden>时间胶囊</button><button type="button" id="pastToday" class="quiet">那年今日</button></div></div>
+      <div class="filter" role="search"><label for="category" class="sr">标签</label><select id="category"><option value="">所有标签</option></select><label for="search" class="sr">搜索记录</label><input id="search" type="search" placeholder="搜索家族记录"><button id="clear" class="quiet compact" hidden>清除筛选</button></div>
+      </div><div id="timeline" class="timeline"></div>
+      <button id="more" class="quiet more" type="button" hidden>加载更多</button></div><aside class="side" id="household" aria-label="家族概览"><div class="overview"><h2 class="eyebrow">家族概览</h2><div class="stats"><div><strong id="statRecords">0</strong><span>条记录</span></div><div><strong id="statMembers">0</strong><span>位成员</span></div></div><div id="familyPeople" class="family-people"></div><button id="profileJump" type="button" class="textbtn">编辑成员资料</button></div><section class="tip" id="yearbookCard" aria-labelledby="yearbookTitle"><h2 id="yearbookTitle">家族年册</h2><p>按年或按月回看家族记录，也可以打印留存。</p><div class="inline-actions"><button id="openYearbook" class="quiet" type="button">查看年册</button></div></section><div class="tip" id="backups"><h2>记录备份</h2><p>将本浏览器的家族记录和原始附件保存为文件。</p><div class="inline-actions"><button id="exportBackup" type="button" class="quiet">导出备份</button><button id="importBackup" type="button" class="quiet">导入备份</button><input id="backupFile" type="file" accept=".riduo,.json,application/json,application/octet-stream" hidden></div><p id="backupStatus" class="muted" role="status"></p></div><div class="tip" id="storageBox" hidden></div></aside></div>
+    </section>
+  </main>
+  <footer class="width foot"><span><b>日多</b> · 每天多一点</span><nav aria-label="网站说明"><button type="button" class="textbtn" data-info="关于">关于</button><button type="button" class="textbtn" data-info="帮助">帮助</button><button type="button" class="textbtn" data-info="隐私">隐私</button><button type="button" class="textbtn" data-info="反馈">反馈</button><button type="button" class="textbtn" data-info="素材鸣谢">素材鸣谢</button></nav><span class="muted">独立验收版 · 4.21</span></footer>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="recordForm" novalidate>
+      <div class="dialog-head"><h2 id="editorTitle">记一笔</h2><button type="button" class="quiet" data-close="editor">关闭</button></div>
+      <div class="record-type-author"><label>类型<select id="editorKind"><option value="photo">照片</option><option value="video">视频</option><option value="text">文字</option><option value="audio">音频</option></select><input type="hidden" id="kind" name="kind"></label><div class="record-author-panel"><span id="recordAuthorLabel">作者</span><div id="recordAuthor" aria-labelledby="recordAuthorLabel"></div></div></div>
+      <fieldset id="recordDateFields" class="birthday-picker record-date-picker"><legend>事情发生的日期</legend><input name="date" type="hidden"><div class="birthday-selects"><select id="recordYear" aria-label="事情发生的年份"></select><select id="recordMonth" aria-label="事情发生的月份"></select><select id="recordDay" aria-label="事情发生的日期（日）"></select></div><p id="dateHint" class="muted"></p><p id="dateError" class="form-error" role="status" hidden></p></fieldset>
+
+      <fieldset id="capsuleFields" hidden><label>送给谁<select name="capsuleRecipient"></select></label><p id="capsuleRecipientError" class="form-error" role="status" hidden></p><label>自动开封时间（本机时区）<input name="capsuleOpens" type="datetime-local" step="1"></label><p id="capsuleOpensError" class="form-error" role="status" hidden></p><p class="muted">到点前只给收件人看封面，正文仅寄件人可见；开封后全家可读，原文不再改动。当前是本机体验，请勿写入私密信息。</p></fieldset><fieldset class="tag-picker"><legend>选择标签（可选）</legend><div id="editorTags"></div><p id="tagError" class="form-error" role="status" hidden></p></fieldset>
+      <label>标题 <span id="titleCount" class="counter"></span><input name="title" placeholder="今天想记住什么" required></label><p id="titleError" class="form-error" role="status" hidden></p>
+      <label>摘要 <span id="summaryCount" class="counter"></span><textarea name="summary" rows="2" placeholder="用几句话留下重点" required></textarea></label><p id="summaryError" class="form-error" role="status" hidden></p>
+      <label id="bodyRow">文字正文 <span id="bodyCount" class="counter"></span><textarea name="body" rows="4" placeholder="把事情写下来"></textarea></label><p id="bodyError" class="form-error" role="status" hidden></p>
+      <div id="fileRow" class="choose-box" hidden><div class="file-action-row"><button id="chooseFile" class="quiet" type="button">选择附件</button><button id="addVideoLink" type="button" class="quiet" aria-expanded="false" aria-controls="referenceRow" hidden>＋ 视频链接</button></div><span id="limits" class="muted"></span><input id="mediaInput" type="file" hidden></div><div id="audioUploadHelp" class="media-help" hidden><p>iPhone：在「语音备忘录」分享录音并选「存储到文件」，再从这里上传。其他手机可在录音 App 里分享或导出文件后选择。</p></div><div id="referenceRow" class="reference-field" hidden><label>视频链接<input name="referenceUrl" type="text" inputmode="url" maxlength="2400" placeholder="粘贴视频分享链接或分享文字"></label><p id="referenceHint" class="muted">支持 YouTube 和抖音公开视频长链接。微信视频号及抖音短链接有平台限制。</p></div><p id="attachmentError" class="form-error" role="status" hidden></p>
+      <div id="filesList"></div>
+      <p id="formError" class="form-error" role="status"></p>
+      <div class="dialog-foot"><button id="save" class="primary" type="submit">保存记录</button></div>
+    </form>
+  </dialog>
+  <dialog id="familyDialog" aria-labelledby="familyTitle"><div class="family-chrome"><div class="dialog-head"><h2 id="familyTitle">家族管理</h2><button class="quiet" data-close="familyDialog" type="button">关闭</button></div><div id="familyTabs"></div></div><div id="familyPanel"></div></dialog>
+  <dialog id="askDialog" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p><div class="dialog-foot"><button type="button" class="quiet" id="askCancel">取消</button><button type="button" id="askYes" class="danger loud">确认</button></div></dialog>
+  <dialog id="photoDialog" class="lightbox" aria-labelledby="photoCaption"><div class="dialog-head"><h2 id="photoCaption">照片</h2><button type="button" class="quiet" data-close="photoDialog">关闭</button></div><img id="photoLarge" alt=""><p id="photoDescription" class="muted"></p><div class="photo-nav" id="photoNavigation"><button type="button" class="quiet" id="photoPrev">上一张</button><span id="photoCount"></span><button type="button" class="quiet" id="photoNext">下一张</button></div></dialog>
+  <dialog id="avatarCrop" aria-labelledby="avatarTitle"><div class="dialog-head"><h2 id="avatarTitle">调整头像</h2><button class="quiet" type="button" data-close="avatarCrop">取消</button></div><div id="cropBody"></div></dialog>
+  <dialog id="infoDialog" aria-labelledby="infoTitle"><div class="dialog-head"><h2 id="infoTitle"></h2><button type="button" class="quiet" data-close="infoDialog">关闭</button></div><div id="infoBody"></div></dialog>
+</body>
+</html>
